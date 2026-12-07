@@ -33,7 +33,36 @@
   </header>
 
   <main id="main-content">
-    <!-- Page content goes here (lane task for this page) -->
+    <section id="searchSection">
+        <form id="searchForm">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="Search for products..." maxlength="50" list="brandList">
+            <datalist id="brandList"></datalist>
+
+            <fieldset>
+                <legend>Category</legend>
+                <label><input type="checkbox" name="category" value="Laptops"> Laptops</label>
+                <label><input type="checkbox" name="category" value="Phones"> Phones</label>
+                <label><input type="checkbox" name="category" value="Accessories"> Accessories</label>
+            </fieldset>
+
+            <label for="maxPrice">Max Price</label>
+            <input id="maxPrice" type="number" min="0" max="99999.99" step="1">
+
+            <label for="sortSelect">Sort By Price</label>
+            <select id="sortSelect">
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <p id="resultsText"></p>
+    <section id="productGrid"></section>
+    <p id="noResultsText"></p>
+    <p id="errorText" role="alert"></p>
   </main>
 
   <footer id="site-footer">
