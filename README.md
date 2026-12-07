@@ -1,7 +1,10 @@
 # Electronics Shop
 
 CECY 311 course project, Part A: a secure web shop.
-HTML5 + CSS3 + JS · Node.js + Express 5 · PostgreSQL 16 · Docker Compose · runs at `https://localhost:3443`
+· HTML5 + CSS3 + JS
+· Node.js + Express 5
+· PostgreSQL 16 
+· Docker Compose · runs at `https://localhost:3443`
 
 ## File tree
 
