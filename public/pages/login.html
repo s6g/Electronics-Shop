@@ -10,20 +10,20 @@
 </head>
 <body id="page-login">
   <!-- Shared menu bar (Task 0). Styling: Lane 3 (L3-1). Showing/hiding items by role: Ziyad's JS -->
-  <header>
+  <header id="site-header">
     <a href="../index.html" class="brand">Electronics Shop</a>
-    <nav aria-label="Main">
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li>
+        <li class="has-menu">
           <a href="../index.html" aria-haspopup="true" aria-expanded="false">Categories</a>
-          <ul>
+          <ul class="submenu">
             <li><a href="../index.html?category=Phones">Phones</a></li>
             <li><a href="../index.html?category=Laptops">Laptops</a></li>
             <li><a href="../index.html?category=Accessories">Accessories</a></li>
           </ul>
         </li>
-        <li><a href="../pages/cart.html">Cart <span class="cart-count">0</span></a></li>
+        <li><a href="../pages/cart.html">Cart <span id="cart-count">0</span></a></li>
         <li><a href="../pages/dashboard.html">My Dashboard</a></li>
         <li><a href="../admin">Admin</a></li>
         <li><a href="../pages/login.html">Log in</a></li>
@@ -36,7 +36,7 @@
     <!-- Page content goes here (lane task for this page) -->
   </main>
 
-  <footer>
+  <footer id="site-footer">
     <p>&copy; 2026 Electronics Shop · <a href="mailto:support@electronics-shop.example">Contact support</a></p>
   </footer>
 </body>
