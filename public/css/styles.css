@@ -150,133 +150,201 @@ button:disabled {
 /* =====================================================================
    LANE 1 · Home (selectors start with #page-home)
    ===================================================================== */
-/* Search bar: a box around the whole form */
-#page-home #searchForm {
+/* ----- L1-1 · Promo video: full width on phones ----- */
+#page-home #promo-video {
+    display: block;
+    width: 100%;
+    margin-bottom: 1em;
+}
+
+/* ----- L1-2 · Search bar: box and button on one line ----- */
+#page-home #search-form {
     display: flex;
-    flex-direction: column;          /* phones: one control per line */
     gap: 0.5em;
+    margin-bottom: 1em;
+}
+
+#page-home #search-input {
+    flex: 1;                         /* the box takes the space the button doesn't */
+    padding: 0.5em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+#page-home #search-input:invalid {
+    border-color: firebrick;         /* breaks the pattern */
+}
+
+/* ----- L1-3 · Filters sidebar (above the Products on phones) ----- */
+#page-home #filters {
     padding: 1em;
     border: 1px solid var(--border);
     border-radius: 8px;
     margin-bottom: 1em;
 }
 
-/* Text, number and dropdown boxes */
-#page-home #searchInput,
-#page-home #maxPrice,
-#page-home #sortSelect {
-    width: 100%;
-    padding: 0.5em;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+#page-home #filters h2 {
+    font-size: 1.25em;
 }
 
-/* Red border when the search breaks its pattern */
-#page-home #searchInput:invalid {
-    border-color: firebrick;
-}
-
-/* Category checkboxes */
-#page-home fieldset {
+#page-home #filters fieldset {
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 0.5em 1em;
+    margin-bottom: 1em;
 }
 
-#page-home legend {
+#page-home #filters legend {
     padding: 0 0.25em;
     color: var(--muted);
 }
 
-#page-home fieldset label {
-    display: inline-block;
-    margin-right: 1em;
+/* each checkbox / radio on its own line */
+#page-home #filters fieldset label {
+    display: block;
 }
 
-/* "Results for: ..." and "No products found." */
+#page-home #max-price {
+    width: 100%;
+}
+
+#page-home #max-price-value {
+    display: block;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+/* ----- L1-4 · Products ----- */
 #page-home #resultsText,
 #page-home #noResultsText {
     font-weight: bold;
 }
 
-/* Error message (filled by home.js) */
+/* the error box only shows when home.js puts a message in it */
 #page-home #errorText:not(:empty) {
     color: firebrick;
     padding: 0.5em;
     border: 1px solid firebrick;
 }
 
-/* Product grid: one card per row on phones */
-#page-home #productGrid {
+/* Grid: 1 column on phones */
+#page-home #product-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1em;
+    align-items: start;                  /* each card keeps its own height */
 }
 
-/* One product card */
-#page-home .product-card {
+/* One card */
+#page-home .card {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border);     /* shorthand border */
     border-radius: 8px;
-    overflow: hidden;                /* keeps the image inside the rounded corners */
+    overflow: hidden;                    /* keeps the image inside the rounded corners */
+    padding-bottom: 1em;
 }
 
-#page-home .product-card img {
+/* Featured card: has BOTH classes "card" and "featured" (long-form border) */
+#page-home .card.featured {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--accent);
+}
+
+#page-home .card img {
     width: 100%;
-    aspect-ratio: 1 / 1;             /* the product photos are square */
+    height: auto;
+    aspect-ratio: 1 / 1;                 /* the product photos are square */
     object-fit: contain;
     border-bottom: 1px solid var(--border);
 }
 
-#page-home .product-card h3 {
+#page-home .card .name {
     margin: 0.75em 1em 0.25em;
 }
 
-#page-home .product-card p {
-    margin: 0 1em 0.5em;
-    color: var(--muted);             /* brand */
+#page-home .card .brand {
+    margin: 0 1em 0.25em;
+    color: var(--muted);
 }
 
-#page-home .product-card p:last-child {
-    color: var(--accent);            /* price */
+#page-home .card .price {
+    margin: 0 1em 0.75em;
+    color: var(--accent);
     font-weight: bold;
-    margin-bottom: 1em;
 }
-/* Promo video: full width on phones */
-#page-home #promo-video {
-    display: block;
+
+/* ----- L1-5 · Details inside each card ----- */
+#page-home .details-toggle {
+    margin: 0 1em 0.5em;
+    background-color: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+#page-home .details {
+    margin: 0 1em 1em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--border);
+}
+
+#page-home .details figure {
+    margin-bottom: 0.75em;
+}
+
+#page-home .details figure img {
     width: 100%;
-    margin-bottom: 1em;
+    height: auto;
 }
-/* Wider screens: search bar in one row, 3 cards per row */
+
+#page-home .details figcaption {
+    color: var(--muted);
+    font-size: small;
+}
+
+#page-home .details .description {
+    color: var(--text);
+}
+
+#page-home .details .brand-link {
+    display: inline-block;
+    margin-bottom: 0.75em;
+}
+
+#page-home .small-print {
+    font-style: italic;
+    font-size: small;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+#page-home .card .add-to-cart {
+    margin: auto 1em 0;                  /* "auto" on top pushes the button to the bottom */
+}
+
+/* ----- Big screens ----- */
 @media screen and (min-width: 700px) {
-    #page-home #searchForm {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
 
-    #page-home #searchInput {
-        width: auto;
-        flex: 1;                     /* search box takes the free space */
-    }
-
-    #page-home #maxPrice,
-    #page-home #sortSelect {
-        width: auto;
-    }
-
-    #page-home #productGrid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
+    /* L1-1: video centered with a max width */
     #page-home #promo-video {
         max-width: 700px;
-        margin: 0 auto 1em;          /* auto left/right = centered */
+        margin: 0 auto 1em;
+    }
+
+    /* L1-3: filters on the left, Products on the right */
+    #page-home #shop-layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 1.5em;
+        align-items: start;
+    }
+
+    /* L1-4: 3 cards per row */
+    #page-home #product-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
-
 
 /* =====================================================================
    LANE 2 · Login/Register + Customer Dashboard

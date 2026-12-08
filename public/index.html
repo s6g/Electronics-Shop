@@ -38,50 +38,141 @@
     <p>Phones, laptops and accessories at low prices.</p>
 
     <video id="promo-video" controls width="640" height="360" autoplay muted>
-        <source src="media/promo.mp4" type="video/mp4">
-        <source src="media/promo.webm" type="video/webm">
-        Your browser can't play this video.
+      <source src="media/promo.mp4" type="video/mp4">
+      <source src="media/promo.webm" type="video/webm">
+      Your browser can't play this video.
     </video>
 
-    <!-- Search bar: search, categories, max price and sort -->
-    <section id="searchSection">
-        <form id="searchForm">
-            <!-- Search box with brand suggestions -->
-            <label for="searchInput">Search</label>
-            <input id="searchInput" type="search" placeholder="Search for products..." maxlength="50"
-                   pattern="[A-Za-z0-9 .\-]*"
-                   title="Letters, numbers, spaces, dots and hyphens only"
-                   list="brandList">
-            <datalist id="brandList"></datalist>
+    <!-- Search bar (L1-2) -->
+    <form id="search-form" method="GET" action="index.html">
+      <input type="search" id="search-input" name="q" maxlength="50"
+             pattern="[A-Za-z0-9 .\-]*"
+             title="Letters, numbers, spaces, dots and hyphens only"
+             list="brand-list" aria-label="Search products" placeholder="Search">
+      <!-- Brand suggestions: filled by home.js -->
+      <datalist id="brand-list"></datalist>
+      <button type="submit">Search</button>
+    </form>
 
-            <!-- Category filter -->
-            <fieldset>
-                <legend>Category</legend>
-                <label><input type="checkbox" name="category" value="Laptops"> Laptops</label>
-                <label><input type="checkbox" name="category" value="Phones"> Phones</label>
-                <label><input type="checkbox" name="category" value="Accessories"> Accessories</label>
-            </fieldset>
+    <!-- Filters on the left, Products on the right (on big screens) -->
+    <div id="shop-layout">
 
-            <!-- Max price -->
-            <label for="maxPrice">Max Price</label>
-            <input id="maxPrice" type="number" min="0" max="99999.99" step="0.01">
+      <!-- Filters sidebar (L1-3) -->
+      <aside id="filters">
+        <h2>Filters</h2>
 
-            <!-- Sort -->
-            <label for="sortSelect">Sort By Price</label>
-            <select id="sortSelect">
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-            </select>
+        <!-- Category -->
+        <fieldset>
+          <legend>Category</legend>
+          <label><input type="checkbox" name="category" value="Phones"> Phones</label>
+          <label><input type="checkbox" name="category" value="Laptops"> Laptops</label>
+          <label><input type="checkbox" name="category" value="Accessories"> Accessories</label>
+        </fieldset>
 
-            <button type="submit">Search</button>
-        </form>
-    </section>
+        <!-- Max price -->
+        <label for="max-price">Max price</label>
+        <input type="range" id="max-price" name="maxPrice" min="0" max="500" step="5" value="500">
+        <output id="max-price-value" for="max-price">$500</output>
 
-    <!-- Results: filled by home.js -->
-    <p id="resultsText"></p>
-    <section id="productGrid"></section>
-    <p id="noResultsText"></p>
-    <p id="errorText" role="alert"></p>
+        <!-- Sort -->
+        <fieldset>
+          <legend>Sort by</legend>
+          <label><input type="radio" name="sort" value="price_asc" checked> Price: low to high</label>
+          <label><input type="radio" name="sort" value="price_desc"> Price: high to low</label>
+          <label><input type="radio" name="sort" value="name"> Name</label>
+        </fieldset>
+      </aside>
+
+      <!-- Product cards (L1-4) -->
+      <section id="products">
+        <h2>Products</h2>
+
+        <!-- Messages: filled by home.js -->
+        <p id="resultsText"></p>
+        <p id="noResultsText"></p>
+        <p id="errorText" role="alert"></p>
+
+        <div id="product-grid">
+          <!-- SAMPLE: Ziyad replaces with JS -->
+          <article class="card">
+            <img src="media/products/sample.jpg" alt="Black Samsung phone, front view" width="200" height="200">
+            <h3 class="name">Galaxy A15</h3>
+            <p class="brand">Samsung</p>
+            <p class="price">$89.99</p>
+
+            <!-- Details (L1-5): built open; home.js opens and closes it -->
+            <button type="button" class="details-toggle" aria-expanded="true">Details</button>
+            <section class="details">
+              <h4>About this product</h4>
+              <figure>
+                <img src="media/products/sample.jpg" alt="Black Samsung phone, front view" width="400" height="400">
+                <figcaption>Galaxy A15 in black</figcaption>
+              </figure>
+              <p><strong>Brand:</strong> <span class="detail-brand">Samsung</span><br>
+                 <em>Category:</em> <span class="detail-category">Phones</span></p>
+              <p class="description">A 6.5-inch phone with a bright display, a triple camera and a battery that lasts all day.</p>
+              <h5>Official site</h5>
+              <a class="brand-link" href="https://www.samsung.com" target="_blank" rel="noopener noreferrer">Visit Samsung</a>
+              <h6 class="small-print">Prices are made up for this demo.</h6>
+            </section>
+
+            <button type="button" class="add-to-cart">Add to Cart</button>
+          </article>
+
+          <article class="card featured">
+            <img src="media/products/sample.jpg" alt="Silver Acer laptop, open, front view" width="200" height="200">
+            <h3 class="name">Aspire 3</h3>
+            <p class="brand">Acer</p>
+            <p class="price">$84.99</p>
+
+            <!-- Details (L1-5): built open; home.js opens and closes it -->
+            <button type="button" class="details-toggle" aria-expanded="true">Details</button>
+            <section class="details">
+              <h4>About this product</h4>
+              <figure>
+                <img src="media/products/sample.jpg" alt="Silver Acer laptop, open, front view" width="400" height="400">
+                <figcaption>Aspire 3 in silver</figcaption>
+              </figure>
+              <p><strong>Brand:</strong> <span class="detail-brand">Acer</span><br>
+                 <em>Category:</em> <span class="detail-category">Laptops</span></p>
+              <p class="description">A budget 15.6-inch laptop with a Full HD screen and quick SSD storage.</p>
+              <h5>Official site</h5>
+              <a class="brand-link" href="https://www.acer.com" target="_blank" rel="noopener noreferrer">Visit Acer</a>
+              <h6 class="small-print">Prices are made up for this demo.</h6>
+            </section>
+
+            <button type="button" class="add-to-cart">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <img src="media/products/sample.jpg" alt="Blue JBL portable speaker, side view" width="200" height="200">
+            <h3 class="name">Flip 6</h3>
+            <p class="brand">JBL</p>
+            <p class="price">$29.99</p>
+
+            <!-- Details (L1-5): built open; home.js opens and closes it -->
+            <button type="button" class="details-toggle" aria-expanded="true">Details</button>
+            <section class="details">
+              <h4>About this product</h4>
+              <figure>
+                <img src="media/products/sample.jpg" alt="Blue JBL portable speaker, side view" width="400" height="400">
+                <figcaption>Flip 6 in blue</figcaption>
+              </figure>
+              <p><strong>Brand:</strong> <span class="detail-brand">JBL</span><br>
+                 <em>Category:</em> <span class="detail-category">Accessories</span></p>
+              <p class="description">A waterproof portable speaker with loud, clear sound.</p>
+              <h5>Official site</h5>
+              <a class="brand-link" href="https://www.jbl.com" target="_blank" rel="noopener noreferrer">Visit JBL</a>
+              <h6 class="small-print">Prices are made up for this demo.</h6>
+            </section>
+
+            <button type="button" class="add-to-cart">Add to Cart</button>
+          </article>
+          <!-- END SAMPLE -->
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <footer id="site-footer">
