@@ -39,4 +39,59 @@ async function listProducts({ q, categories, maxPrice, sort }) {
   return result.rows;
 }
 
-module.exports = { listProducts };
+// ── Accounts ───────────────────────────────────────────────────────────────
+
+// Login: the email is matched ignoring capital letters, like the unique index on lower(email)
+async function findUserByEmail(email) {
+  const result = await pool.query({
+    name: 'find-user-by-email',
+    text: 'SELECT id, role, first_name, password_hash FROM users WHERE lower(email) = lower($1)',
+    values: [email],
+  });
+  return result.rows[0] ?? null;
+}
+
+// Register: role and balance are never sent, so they take their defaults (Customer, 100.00).
+// shop_app couldn't set them anyway (no INSERT permission on those columns).
+// Returns null if the email is already registered: the unique index decides, so two sign-ups
+// at the same moment can't both get through.
+async function createCustomer({ firstName, lastName, email, passwordHash, phone, address }) {
+  try {
+    const result = await pool.query({
+      name: 'create-customer',
+      text: `INSERT INTO users (first_name, last_name, email, password_hash, phone, address)
+             VALUES ($1, $2, $3, $4, $5, $6)
+             RETURNING id, role, first_name`,
+      values: [firstName, lastName, email, passwordHash, phone, address],
+    });
+    return result.rows[0];
+  } catch (err) {
+    if (err.code === '23505' && err.constraint === 'users_email_unique') return null;
+    throw err;
+  }
+}
+
+// The Customer's own data only: the ID comes from the session, never from the request
+async function getProfile(customerId) {
+  const result = await pool.query({
+    name: 'get-profile',
+    text: `SELECT first_name, last_name, email, phone, address, balance
+           FROM users WHERE id = $1 AND role = 'Customer'`,
+    values: [customerId],
+  });
+  return result.rows[0];
+}
+
+// Phone and address only (shop_app may UPDATE nothing else on users except balance)
+async function updateProfile(customerId, phone, address) {
+  const result = await pool.query({
+    name: 'update-profile',
+    text: `UPDATE users SET phone = $2, address = $3
+           WHERE id = $1 AND role = 'Customer'
+           RETURNING phone, address`,
+    values: [customerId, phone, address],
+  });
+  return result.rows[0];
+}
+
+module.exports = { listProducts, findUserByEmail, createCustomer, getProfile, updateProfile };
