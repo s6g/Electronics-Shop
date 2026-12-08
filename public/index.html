@@ -33,15 +33,28 @@
   </header>
 
   <main id="main-content">
+    <!-- Page title and promo video (L1-1) -->
+    <h1>Electronics Shop</h1>
+    <p>Phones, laptops and accessories at low prices.</p>
+
+    <video id="promo-video" controls width="640" height="360" autoplay muted>
+        <source src="media/promo.mp4" type="video/mp4">
+        <source src="media/promo.webm" type="video/webm">
+        Your browser can't play this video.
+    </video>
+
+    <!-- Search bar: search, categories, max price and sort -->
     <section id="searchSection">
         <form id="searchForm">
+            <!-- Search box with brand suggestions -->
             <label for="searchInput">Search</label>
             <input id="searchInput" type="search" placeholder="Search for products..." maxlength="50"
-       pattern="[A-Za-z0-9 .\-]*"
-       title="Letters, numbers, spaces, dots and hyphens only"
-       list="brandList">
+                   pattern="[A-Za-z0-9 .\-]*"
+                   title="Letters, numbers, spaces, dots and hyphens only"
+                   list="brandList">
             <datalist id="brandList"></datalist>
 
+            <!-- Category filter -->
             <fieldset>
                 <legend>Category</legend>
                 <label><input type="checkbox" name="category" value="Laptops"> Laptops</label>
@@ -49,9 +62,11 @@
                 <label><input type="checkbox" name="category" value="Accessories"> Accessories</label>
             </fieldset>
 
+            <!-- Max price -->
             <label for="maxPrice">Max Price</label>
             <input id="maxPrice" type="number" min="0" max="99999.99" step="0.01">
 
+            <!-- Sort -->
             <label for="sortSelect">Sort By Price</label>
             <select id="sortSelect">
                 <option value="price_asc">Price: Low to High</option>
@@ -62,6 +77,7 @@
         </form>
     </section>
 
+    <!-- Results: filled by home.js -->
     <p id="resultsText"></p>
     <section id="productGrid"></section>
     <p id="noResultsText"></p>

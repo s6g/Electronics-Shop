@@ -146,9 +146,136 @@ button:disabled {
 }
 
 
+
 /* =====================================================================
    LANE 1 · Home (selectors start with #page-home)
    ===================================================================== */
+/* Search bar: a box around the whole form */
+#page-home #searchForm {
+    display: flex;
+    flex-direction: column;          /* phones: one control per line */
+    gap: 0.5em;
+    padding: 1em;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1em;
+}
+
+/* Text, number and dropdown boxes */
+#page-home #searchInput,
+#page-home #maxPrice,
+#page-home #sortSelect {
+    width: 100%;
+    padding: 0.5em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Red border when the search breaks its pattern */
+#page-home #searchInput:invalid {
+    border-color: firebrick;
+}
+
+/* Category checkboxes */
+#page-home fieldset {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5em 1em;
+}
+
+#page-home legend {
+    padding: 0 0.25em;
+    color: var(--muted);
+}
+
+#page-home fieldset label {
+    display: inline-block;
+    margin-right: 1em;
+}
+
+/* "Results for: ..." and "No products found." */
+#page-home #resultsText,
+#page-home #noResultsText {
+    font-weight: bold;
+}
+
+/* Error message (filled by home.js) */
+#page-home #errorText:not(:empty) {
+    color: firebrick;
+    padding: 0.5em;
+    border: 1px solid firebrick;
+}
+
+/* Product grid: one card per row on phones */
+#page-home #productGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+}
+
+/* One product card */
+#page-home .product-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;                /* keeps the image inside the rounded corners */
+}
+
+#page-home .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;             /* the product photos are square */
+    object-fit: contain;
+    border-bottom: 1px solid var(--border);
+}
+
+#page-home .product-card h3 {
+    margin: 0.75em 1em 0.25em;
+}
+
+#page-home .product-card p {
+    margin: 0 1em 0.5em;
+    color: var(--muted);             /* brand */
+}
+
+#page-home .product-card p:last-child {
+    color: var(--accent);            /* price */
+    font-weight: bold;
+    margin-bottom: 1em;
+}
+/* Promo video: full width on phones */
+#page-home #promo-video {
+    display: block;
+    width: 100%;
+    margin-bottom: 1em;
+}
+/* Wider screens: search bar in one row, 3 cards per row */
+@media screen and (min-width: 700px) {
+    #page-home #searchForm {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #page-home #searchInput {
+        width: auto;
+        flex: 1;                     /* search box takes the free space */
+    }
+
+    #page-home #maxPrice,
+    #page-home #sortSelect {
+        width: auto;
+    }
+
+    #page-home #productGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #page-home #promo-video {
+        max-width: 700px;
+        margin: 0 auto 1em;          /* auto left/right = centered */
+    }
+}
 
 
 /* =====================================================================
