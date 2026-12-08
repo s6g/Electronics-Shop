@@ -466,6 +466,14 @@ button:disabled {
 
 #page-dashboard .actions button {
     margin: 0 0.25em 0.25em 0;
+    padding: 0.4em 0.6em;
+}
+
+/* Narrower cells than Base, so the Orders table fits a phone without scrolling sideways */
+#page-dashboard th,
+#page-dashboard td {
+    padding-left: 0.3em;
+    padding-right: 0.3em;
 }
 
 /* Secondary buttons: outlined (Print, Default color) */
@@ -699,6 +707,12 @@ button:disabled {
     overflow-x: auto;
 }
 
+/* Narrower cells than Base, so the table fits a phone without scrolling sideways */
+#page-cart #cart-table th,
+#page-cart #cart-table td {
+    padding: 0.5em 0.3em;
+}
+
 #page-cart .money {
     text-align: right;
     white-space: nowrap;
@@ -714,16 +728,21 @@ button:disabled {
 #page-cart .quantity {
     display: inline-flex;
     align-items: center;
-    gap: 0.25em;
+    gap: 0.15em;
+}
+
+/* Remove sits next to − 1 + on wide screens, and wraps under it on phones */
+#page-cart .quantity + .remove {
+    margin-top: 0.25em;
 }
 
 #page-cart .quantity button {
-    padding: 0.25em 0.7em;
+    padding: 0.25em 0.55em;
     font-weight: bold;
 }
 
 #page-cart .quantity input {
-    width: 3.5em;
+    width: 2.4em;
     padding: 0.25em;
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -835,6 +854,17 @@ button:disabled {
     overflow-x: auto;
 }
 
+/* Narrower cells and slightly smaller text than Base, so the Orders table fits a phone */
+#page-admin #orders-table {
+    font-size: 0.9em;
+}
+
+#page-admin th,
+#page-admin td {
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+}
+
 /* Each Order is its own <tbody>: a thicker line between Orders */
 #page-admin #orders-table tbody {
     border-top: 2px solid var(--border);
@@ -843,6 +873,7 @@ button:disabled {
 #page-admin .email {
     color: var(--muted);
     font-size: 0.9em;
+    overflow-wrap: anywhere;         /* a long email may break anywhere instead of widening the table */
 }
 
 /* Order Lines: indented and quieter, under their Order */
