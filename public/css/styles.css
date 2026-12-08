@@ -555,3 +555,321 @@ button:disabled {
    LANE 3 · Menu bar + footer (L3-1, unscoped), Cart + Admin Dashboard
    (#page-cart, #page-admin)
    ===================================================================== */
+
+/* ----- L3-1 · Menu bar and footer (on every page, so not scoped) ----- */
+/* position: sticky keeps the menu bar at the top while the page scrolls */
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;                     /* above the page content and its tables */
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5em 16px;
+}
+
+#site-header .brand {
+    display: inline-block;
+    margin: 0.25em 0;
+    font-size: 1.25em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* The menu's lists: no bullets */
+#site-nav ul {
+    list-style: none;
+}
+
+/* Top-level items side by side. Base [hidden] has !important,
+   so api.js can still hide items by role */
+#site-nav > ul > li {
+    display: inline-block;
+    position: relative;              /* the Categories submenu is placed against its item */
+}
+
+/* Links and Log out fill their item, so the whole box can be clicked */
+#site-nav a,
+#logout-button {
+    display: block;
+    padding: 0.5em 0.6em;
+}
+
+/* Link states in LVHA order: when several apply, the later rule wins */
+#site-nav a:link,
+#site-nav a:visited {
+    color: var(--text);
+    text-decoration: none;
+}
+
+#site-nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+#site-nav a:active {
+    color: white;
+    background-color: var(--accent);
+}
+
+/* Log out is a <button> (it sends a request) but looks like the links next to it */
+#logout-button {
+    background-color: transparent;
+    color: var(--text);
+}
+
+#logout-button:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Categories dropdown: hidden until its item is hovered, or focused with the keyboard */
+#site-nav .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 11em;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 20;
+}
+
+#site-nav .has-menu:hover .submenu,
+#site-nav .has-menu:focus-within .submenu {
+    display: block;
+}
+
+/* A small arrow shows that Categories opens a menu */
+#site-nav .has-menu > a::after {
+    content: " \25BE";
+}
+
+/* The Cart badge, nudged up from where it would sit */
+#cart-count {
+    position: relative;
+    top: -0.4em;
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 0.3em;
+    border-radius: 1em;
+    background-color: var(--accent);
+    color: white;
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 1.6em;
+    text-align: center;
+}
+
+#site-footer {
+    margin-top: 2em;
+    padding: 1.5em 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: small;
+    text-align: center;
+}
+
+#site-footer p {
+    margin-bottom: 0;
+}
+
+#site-footer a:link,
+#site-footer a:visited {
+    color: var(--muted);
+}
+
+#site-footer a:hover,
+#site-footer a:active {
+    color: var(--accent);
+}
+
+
+/* ----- L3-2 · Cart ----- */
+#page-cart .success,
+#page-admin .success {
+    color: darkgreen;
+    background-color: #e7f6ec;
+    padding: 0.5em;
+}
+
+/* A wide table scrolls sideways on phones instead of squeezing */
+#page-cart .table-wrap {
+    overflow-x: auto;
+}
+
+#page-cart .money {
+    text-align: right;
+    white-space: nowrap;
+}
+
+#page-cart tfoot th,
+#page-cart tfoot td {
+    font-weight: bold;
+    border-bottom: 0;
+}
+
+/* − [ 2 ] + on one line */
+#page-cart .quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+#page-cart .quantity button {
+    padding: 0.25em 0.7em;
+    font-weight: bold;
+}
+
+#page-cart .quantity input {
+    width: 3.5em;
+    padding: 0.25em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+}
+
+#page-cart button.secondary {
+    background-color: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+#page-cart #checkout {
+    margin: 1.5em 0;
+    padding: 1em;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#page-cart #balance {
+    color: var(--accent);
+    font-size: 1.25em;
+}
+
+/* How much of the Balance the Order uses (width set by cart.js) */
+#page-cart #balance-bar {
+    height: 0.6em;
+    margin-bottom: 0.5em;
+    border-radius: 1em;
+    background-color: #e5e7eb;
+    overflow: hidden;
+}
+
+#page-cart #balance-used {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--accent);
+}
+
+#page-cart #checkout.too-low #balance-used {
+    background-color: firebrick;
+}
+
+#page-cart #checkout.too-low #balance-after {
+    color: firebrick;
+    font-weight: bold;
+}
+
+#page-cart #place-order {
+    width: 100%;
+    padding: 0.75em;
+    font-size: 1.1em;
+    margin-bottom: 0.75em;
+}
+
+/* The reset removed the list padding: give the numbers room again */
+#page-cart #how-to-order {
+    padding-left: 1.5em;
+}
+
+/* Long selector, read right to left: a <strong> inside an li with class "important",
+   somewhere inside #cart, on the Cart page */
+#page-cart #cart li.important strong {
+    color: firebrick;
+}
+
+@media screen and (min-width: 700px) {
+    /* Lines on the left, checkout on the right */
+    #page-cart #cart-filled {
+        display: grid;
+        grid-template-columns: 1fr 18em;
+        gap: 1.5em;
+        align-items: start;
+    }
+
+    #page-cart #checkout {
+        margin-top: 0;
+    }
+}
+
+
+/* ----- L3-3 · Admin Dashboard ----- */
+#page-admin section {
+    margin-bottom: 2.5em;
+}
+
+/* Label, list and button on one line (wraps on narrow phones) */
+#page-admin #price-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+#page-admin #price-form label {
+    font-weight: 600;
+}
+
+#page-admin select {
+    max-width: 100%;
+    padding: 0.5em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+#page-admin .table-wrap {
+    overflow-x: auto;
+}
+
+/* Each Order is its own <tbody>: a thicker line between Orders */
+#page-admin #orders-table tbody {
+    border-top: 2px solid var(--border);
+}
+
+#page-admin .email {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+/* Order Lines: indented and quieter, under their Order */
+#page-admin .line td {
+    color: var(--muted);
+    font-size: 0.9em;
+    padding-top: 0.1em;
+}
+
+#page-admin .line td:first-child {
+    padding-left: 1.5em;
+}
+
+/* Cancelled Orders are crossed out, except the Status that says why */
+#page-admin tbody.cancelled td:not(.status) {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+
+/* ----- L3-1 · Menu bar on wider screens ----- */
+@media screen and (min-width: 700px) {
+    /* Brand on the left, menu on the right, on one line */
+    #site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5em 24px;
+    }
+}

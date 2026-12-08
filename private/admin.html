@@ -34,7 +34,41 @@
   </header>
 
   <main id="main-content">
-    <!-- Page content goes here (lane task for this page) -->
+    <h1>Admin Dashboard</h1>
+    <p id="page-error" class="error" role="alert" hidden></p>
+
+    <section id="prices" aria-labelledby="prices-title">
+      <h2 id="prices-title">Change a price</h2>
+      <div id="price-form">
+        <label for="product-select">Product</label>
+        <select id="product-select">
+          <option value="" selected>Choose a Product</option>
+          <!-- One <option> per Product, added by admin.js -->
+        </select>
+        <button type="button" id="change-price">Change price…</button>
+      </div>
+      <p class="note">From $0.01 to $99,999.99, at most 2 decimals. Orders already placed keep their Purchase Prices.</p>
+      <p id="price-message" class="success" role="status" hidden></p>
+    </section>
+
+    <section id="all-orders" aria-labelledby="orders-title">
+      <h2 id="orders-title">All Orders</h2>
+      <p id="orders-message" class="note" role="status"></p>
+      <div class="table-wrap">
+        <table id="orders-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Placed</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Status</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <!-- One <tbody> per Order (its row, then one row per Order Line), built by admin.js -->
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer">

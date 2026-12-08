@@ -33,7 +33,76 @@
   </header>
 
   <main id="main-content">
-    <!-- Page content goes here (lane task for this page) -->
+    <h1>Your Cart</h1>
+    <p id="page-error" class="error" role="alert" hidden></p>
+    <p id="order-placed" class="success" role="status" hidden></p>
+
+    <section id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Items</h2>
+      <p id="cart-empty" hidden>Your Cart is empty. <a href="../index.html">Browse the Products</a> and use Add to Cart.</p>
+
+      <div id="cart-filled" hidden>
+        <div id="cart-lines-box">
+          <div class="table-wrap">
+            <table id="cart-table">
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="money">Price</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col" class="money">Total</th>
+                  <th scope="col">Remove</th>
+                </tr>
+              </thead>
+              <!-- One row per Cart line, made by cart.js from #line-template -->
+              <tbody id="cart-lines"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="3">Order Total (<span id="item-count">0 items</span>)</th>
+                  <td id="order-total" class="money"></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p id="cart-message" class="note" role="status"></p>
+        </div>
+
+        <div id="checkout">
+          <p>Your Balance: <strong id="balance">…</strong></p>
+          <!-- How much of the Balance this Order uses (the text below says the same for screen readers) -->
+          <div id="balance-bar" aria-hidden="true"><span id="balance-used"></span></div>
+          <p id="balance-after"></p>
+          <!-- disabled until cart.js knows the Order Total fits the Balance (convenience only: the server checks again) -->
+          <button type="button" id="place-order" disabled>Place Order</button>
+          <p class="note">Totals here are for display. The shop works out the real Order Total from its own prices when you place the Order.</p>
+        </div>
+      </div>
+
+      <h3>How ordering works</h3>
+      <ol id="how-to-order">
+        <li>Choose how many of each Product you want (1 to 10).</li>
+        <li class="important"><strong>Prices are checked again</strong> when you place the Order, so the Order Total in the confirmation is the one that counts.</li>
+        <li>The Order Total is paid from your Balance. You can cancel a Placed Order on <a href="dashboard.html">My Dashboard</a> for a full Refund.</li>
+      </ol>
+    </section>
+
+    <!-- One Cart line. The hidden input holds the Product ID only, never a price (ADR 0003) -->
+    <template id="line-template">
+      <tr>
+        <td class="name"><input type="hidden" name="productId"></td>
+        <td class="money price"></td>
+        <td>
+          <span class="quantity">
+            <button type="button" class="minus">−</button>
+            <input type="number" name="quantity" min="1" max="10" step="1" required>
+            <button type="button" class="plus">+</button>
+          </span>
+        </td>
+        <td class="money line-total"></td>
+        <td><button type="button" class="remove secondary">Remove</button></td>
+      </tr>
+    </template>
   </main>
 
   <footer id="site-footer">
