@@ -46,8 +46,6 @@
     <!-- Search bar (L1-2) -->
     <form id="search-form" method="GET" action="index.html">
       <input type="search" id="search-input" name="q" maxlength="50"
-             pattern="[A-Za-z0-9 .\-]*"
-             title="Letters, numbers, spaces, dots and hyphens only"
              list="brand-list" aria-label="Search products" placeholder="Search">
       <!-- Brand suggestions: filled by home.js -->
       <datalist id="brand-list"></datalist>
@@ -64,22 +62,22 @@
         <!-- Category -->
         <fieldset>
           <legend>Category</legend>
-          <label><input type="checkbox" name="category" value="Phones"> Phones</label>
-          <label><input type="checkbox" name="category" value="Laptops"> Laptops</label>
-          <label><input type="checkbox" name="category" value="Accessories"> Accessories</label>
+          <label><input type="checkbox" name="category" value="Phones" form="search-form"> Phones</label>
+          <label><input type="checkbox" name="category" value="Laptops" form="search-form"> Laptops</label>
+          <label><input type="checkbox" name="category" value="Accessories" form="search-form"> Accessories</label>
         </fieldset>
 
         <!-- Max price -->
         <label for="max-price">Max price</label>
-        <input type="range" id="max-price" name="maxPrice" min="0" max="500" step="5" value="500">
+        <input type="range" id="max-price" name="maxPrice" min="0" max="500" step="5" value="500" form="search-form">
         <output id="max-price-value" for="max-price">$500</output>
 
         <!-- Sort -->
         <fieldset>
           <legend>Sort by</legend>
-          <label><input type="radio" name="sort" value="price_asc" checked> Price: low to high</label>
-          <label><input type="radio" name="sort" value="price_desc"> Price: high to low</label>
-          <label><input type="radio" name="sort" value="name"> Name</label>
+          <label><input type="radio" name="sort" value="price_asc" checked form="search-form"> Price: low to high</label>
+          <label><input type="radio" name="sort" value="price_desc" form="search-form"> Price: high to low</label>
+          <label><input type="radio" name="sort" value="name" form="search-form"> Name</label>
         </fieldset>
       </aside>
 
@@ -95,7 +93,7 @@
         <div id="product-grid">
           <!-- SAMPLE: Ziyad replaces with JS -->
           <article class="card">
-            <img src="media/products/sample.jpg" alt="Black Samsung phone, front view" width="200" height="200">
+            <img src="media/products/samsung-galaxy-a15.jpg" alt="Yellow Samsung Galaxy A15 phone, front and back" width="200" height="200">
             <h3 class="name">Galaxy A15</h3>
             <p class="brand">Samsung</p>
             <p class="price">$89.99</p>
@@ -105,8 +103,8 @@
             <section class="details">
               <h4>About this product</h4>
               <figure>
-                <img src="media/products/sample.jpg" alt="Black Samsung phone, front view" width="400" height="400">
-                <figcaption>Galaxy A15 in black</figcaption>
+                <img src="media/products/samsung-galaxy-a15.jpg" alt="Yellow Samsung Galaxy A15 phone, front and back" width="400" height="400">
+                <figcaption>Galaxy A15 in yellow</figcaption>
               </figure>
               <p><strong>Brand:</strong> <span class="detail-brand">Samsung</span><br>
                  <em>Category:</em> <span class="detail-category">Phones</span></p>
@@ -120,7 +118,7 @@
           </article>
 
           <article class="card featured">
-            <img src="media/products/sample.jpg" alt="Silver Acer laptop, open, front view" width="200" height="200">
+            <img src="media/products/acer-aspire-3.jpg" alt="Silver Acer Aspire 3 laptop, open, front view" width="200" height="200">
             <h3 class="name">Aspire 3</h3>
             <p class="brand">Acer</p>
             <p class="price">$84.99</p>
@@ -130,7 +128,7 @@
             <section class="details">
               <h4>About this product</h4>
               <figure>
-                <img src="media/products/sample.jpg" alt="Silver Acer laptop, open, front view" width="400" height="400">
+                <img src="media/products/acer-aspire-3.jpg" alt="Silver Acer Aspire 3 laptop, open, front view" width="400" height="400">
                 <figcaption>Aspire 3 in silver</figcaption>
               </figure>
               <p><strong>Brand:</strong> <span class="detail-brand">Acer</span><br>
@@ -145,7 +143,7 @@
           </article>
 
           <article class="card">
-            <img src="media/products/sample.jpg" alt="Blue JBL portable speaker, side view" width="200" height="200">
+            <img src="media/products/jbl-flip-6.jpg" alt="White JBL Flip 6 portable speaker, standing up" width="200" height="200">
             <h3 class="name">Flip 6</h3>
             <p class="brand">JBL</p>
             <p class="price">$29.99</p>
@@ -155,8 +153,8 @@
             <section class="details">
               <h4>About this product</h4>
               <figure>
-                <img src="media/products/sample.jpg" alt="Blue JBL portable speaker, side view" width="400" height="400">
-                <figcaption>Flip 6 in blue</figcaption>
+                <img src="media/products/jbl-flip-6.jpg" alt="White JBL Flip 6 portable speaker, standing up" width="400" height="400">
+                <figcaption>Flip 6 in white</figcaption>
               </figure>
               <p><strong>Brand:</strong> <span class="detail-brand">JBL</span><br>
                  <em>Category:</em> <span class="detail-category">Accessories</span></p>

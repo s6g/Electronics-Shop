@@ -171,10 +171,6 @@ button:disabled {
     border-radius: 6px;
 }
 
-#page-home #search-input:invalid {
-    border-color: firebrick;         /* breaks the pattern */
-}
-
 /* ----- L1-3 · Filters sidebar (above the Products on phones) ----- */
 #page-home #filters {
     padding: 1em;

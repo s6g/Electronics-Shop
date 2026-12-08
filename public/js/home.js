@@ -117,7 +117,8 @@ function displayProducts(list) {
 
     productGrid.replaceChildren();
 
-    for (const product of list) {
+    for (let i = 0; i < list.length; i++) {
+        const product = list[i];
         const card = makeElement("article", "card", "");
 
         const img = document.createElement("img");
@@ -140,6 +141,8 @@ function displayProducts(list) {
 
         const cartButton = makeElement("button", "add-to-cart", "Add to Cart");
         cartButton.type = "button";
+        // shortcut: hidden for everyone, show it to logged-in Customers once /api/me and the Cart exist
+        cartButton.hidden = true;
         card.appendChild(cartButton);
 
         productGrid.appendChild(card);
@@ -195,6 +198,12 @@ async function loadSuggestions() {
             option.value = word;          // <option value="Samsung">
             brandList.appendChild(option);
         }
+
+        // A random brand as a hint in the empty search box (nothing secret depends on Math.random)
+        if (list.length > 0) {
+            let pick = list[Math.floor(Math.random() * list.length)];
+            searchInput.placeholder = "Try: " + pick.brand;
+        }
     } catch (error) {
         // if it fails there are just no suggestions and search still works
     }
@@ -230,9 +239,14 @@ maxPriceInput.addEventListener("input", function () {
 });
 
 // Any checkbox, the slider or a sort option changes → load right away
-filters.addEventListener("change", function () {
-    loadProducts();
-});
+filters.addEventListener("change", () => loadProducts());
 
-//loadProducts(); not activated yet     
-//loadSuggestions(); not activated yet
+// The menu's Categories links open index.html?category=Phones, so start from the address
+const urlParams = new URLSearchParams(window.location.search);
+searchInput.value = urlParams.get("q") ?? "";
+for (const box of categoryBoxes) {
+    box.checked = urlParams.getAll("category").includes(box.value);
+}
+
+loadProducts();
+loadSuggestions();
