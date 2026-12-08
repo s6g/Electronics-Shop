@@ -353,6 +353,203 @@ button:disabled {
    (selectors start with #page-login or #page-dashboard)
    ===================================================================== */
 
+/* ----- L2-1 · Login / Register ----- */
+/* Phones: the two forms stacked */
+#page-login #auth-forms {
+    display: grid;
+    gap: 2em;
+}
+
+#page-login .form-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1em;
+}
+
+#page-login label {
+    display: block;
+    font-weight: 600;
+}
+
+/* Text boxes full width; the wrapping labels' inputs too */
+#page-login input[type="text"],
+#page-login input[type="email"],
+#page-login input[type="tel"],
+#page-login input[type="password"],
+#page-login textarea {
+    display: block;
+    width: 100%;
+    margin: 0.25em 0 1em;
+    padding: 0.5em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: normal;
+}
+
+#page-login textarea {
+    resize: vertical;
+}
+
+/* The rules hint sits right under the password box */
+#page-login #password-rules {
+    margin-top: -0.75em;
+}
+
+/* pre-line: the "\n" between missing password parts starts a new line */
+#page-login .error {
+    white-space: pre-line;
+    margin: -0.5em 0 1em;
+}
+
+/* Clear looks secondary next to Create account */
+#page-login input[type="reset"] {
+    background-color: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+@media screen and (min-width: 700px) {
+    /* Side by side, each form keeps its own height */
+    #page-login #auth-forms {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+
+/* ----- L2-2 · Customer Dashboard ----- */
+#page-dashboard section {
+    margin-bottom: 2.5em;
+}
+
+#page-dashboard #balance {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* "Orders since" on one line (wraps on narrow phones) */
+#page-dashboard #since-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 1em;
+}
+
+/* A wide table scrolls sideways on phones instead of squeezing */
+#page-dashboard .table-wrap {
+    overflow-x: auto;
+}
+
+/* Each Order is its own <tbody>: a thicker line between Orders */
+#page-dashboard #orders-table tbody {
+    border-top: 2px solid var(--border);
+}
+
+/* Order Lines: indented and quieter, under their Order */
+#page-dashboard .line td {
+    color: var(--muted);
+    font-size: 0.9em;
+    padding-top: 0.1em;
+}
+
+#page-dashboard .line td:first-child {
+    padding-left: 1.5em;
+}
+
+/* Cancelled Orders are crossed out, except the Status that says why */
+#page-dashboard tbody.cancelled td:not(.status) {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+#page-dashboard .actions button {
+    margin: 0 0.25em 0.25em 0;
+}
+
+/* Secondary buttons: outlined (Print, Default color) */
+#page-dashboard button.secondary,
+#page-dashboard input[type="reset"] {
+    background-color: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* Profile form */
+#page-dashboard #profile-form {
+    max-width: 32em;
+}
+
+#page-dashboard #profile-form label {
+    display: block;
+    font-weight: 600;
+}
+
+#page-dashboard #profile-form input[type="text"],
+#page-dashboard #profile-form input[type="email"],
+#page-dashboard #profile-form input[type="tel"],
+#page-dashboard #profile-form textarea {
+    display: block;
+    width: 100%;
+    margin: 0.25em 0 1em;
+    padding: 0.5em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Read-only fields look different from the ones you can change */
+#page-dashboard #profile-form input[readonly] {
+    background-color: #f3f4f6;
+    color: var(--muted);
+}
+
+#page-dashboard #profile-form .error {
+    margin: -0.5em 0 1em;
+}
+
+#page-dashboard input[type="color"] {
+    vertical-align: middle;
+    width: 3em;
+    height: 2em;
+    margin: 0 0.5em;
+}
+
+/* Printing an Order: paper units (pt, cm), only the Orders table */
+@media print {
+    @page {
+        margin: 2cm;
+    }
+
+    #page-dashboard {
+        font-size: 11pt;
+        color: black;
+    }
+
+    #page-dashboard #site-header,
+    #page-dashboard #site-footer,
+    #page-dashboard #session-timer,
+    #page-dashboard #page-error,
+    #page-dashboard #balance-box,
+    #page-dashboard #since-form,
+    #page-dashboard #profile,
+    #page-dashboard #preferences,
+    #page-dashboard .actions {
+        display: none;
+    }
+
+    /* Print button: only the chosen Order (Ctrl+P prints them all) */
+    #page-dashboard.printing-one #orders-table tbody:not(.print-this) {
+        display: none;
+    }
+
+    #page-dashboard th,
+    #page-dashboard td {
+        padding: 4pt 6pt;
+        border-bottom: 0.5pt solid black;
+    }
+}
+
 
 /* =====================================================================
    LANE 3 · Menu bar + footer (L3-1, unscoped), Cart + Admin Dashboard

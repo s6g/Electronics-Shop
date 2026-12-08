@@ -5,6 +5,15 @@
 // Pages use these after their own script starts: e.g. `const user = await me;`
 
 
+// The accent color preference (chosen on the Dashboard) applies on every page.
+// localStorage can be edited by hand, so only a #rrggbb value is used.
+// Setting a CSS property from JS is allowed by the strict CSP (only style="" in HTML is blocked).
+const savedAccent = localStorage.getItem("accent");
+if (/^#[0-9a-f]{6}$/i.test(savedAccent)) {
+  document.documentElement.style.setProperty("--accent", savedAccent);
+}
+
+
 // ── 1. Who is logged in ────────────────────────────────────────────────────
 
 // A Promise of { role, firstName } for a logged-in user, {} for a Visitor,

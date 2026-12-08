@@ -33,7 +33,72 @@
   </header>
 
   <main id="main-content">
-    <!-- Page content goes here (lane task for this page) -->
+    <h1>Log in or create an account</h1>
+
+    <div id="auth-forms">
+      <!-- Log in: the server always answers "Email or password is incorrect" -->
+      <section class="form-box" aria-labelledby="login-title">
+        <h2 id="login-title">Log in</h2>
+        <form id="login-form" method="POST">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" maxlength="100"
+                 placeholder="you@example.com" autocomplete="on" required autofocus>
+
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" maxlength="64"
+                 autocomplete="off" required>
+
+          <p id="login-error" class="error" role="alert" hidden></p>
+          <input type="submit" value="Log in">
+        </form>
+      </section>
+
+      <!-- Register: the same input rules as the server (design summary, Input rules) -->
+      <section class="form-box" aria-labelledby="register-title">
+        <h2 id="register-title">Create an account</h2>
+        <p class="note">New Customers get a $100 Starting Balance.</p>
+        <form id="register-form" method="POST">
+          <!-- Wrapping labels (the input is inside the label) -->
+          <label>First name
+            <input type="text" name="firstName" maxlength="50" pattern="[A-Za-z][A-Za-z' \-]{0,49}"
+                   placeholder="e.g. Sara" autocomplete="on" required>
+          </label>
+          <p id="register-firstName-error" class="error" role="alert" hidden></p>
+
+          <label>Last name
+            <input type="text" name="lastName" maxlength="50" pattern="[A-Za-z][A-Za-z' \-]{0,49}"
+                   placeholder="e.g. O'Brien" autocomplete="on" required>
+          </label>
+          <p id="register-lastName-error" class="error" role="alert" hidden></p>
+
+          <!-- Labels with for= (the label points at the input's id) -->
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" name="email" maxlength="100"
+                 placeholder="you@example.com" autocomplete="on" required>
+          <p id="register-email-error" class="error" role="alert" hidden></p>
+
+          <label for="register-phone">Phone</label>
+          <input type="tel" id="register-phone" name="phone" maxlength="15" pattern="[0-9]{1,15}"
+                 placeholder="Digits only, e.g. 0551234567" required>
+          <p id="register-phone-error" class="error" role="alert" hidden></p>
+
+          <label for="register-address">Delivery address</label>
+          <textarea id="register-address" name="address" rows="3" cols="40" maxlength="200"
+                    placeholder="Street, building, city" required></textarea>
+          <p id="register-address-error" class="error" role="alert" hidden></p>
+
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" minlength="8" maxlength="64"
+                 autocomplete="off" aria-describedby="password-rules" required>
+          <p id="password-rules" class="note">8 to 64 English keyboard characters (no spaces), with at least one letter, one number and one symbol.</p>
+          <p id="register-password-error" class="error" role="alert" hidden></p>
+
+          <p id="register-error" class="error" role="alert" hidden></p>
+          <input type="submit" value="Create account">
+          <input type="reset" value="Clear">
+        </form>
+      </section>
+    </div>
   </main>
 
   <footer id="site-footer">

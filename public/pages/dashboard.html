@@ -33,7 +33,73 @@
   </header>
 
   <main id="main-content">
-    <!-- Page content goes here (lane task for this page) -->
+    <h1>My Dashboard</h1>
+    <!-- Not a live region: it changes every second. The end of the session is announced by #page-error -->
+    <p id="session-timer" class="note"></p>
+    <p id="page-error" class="error" role="alert" hidden></p>
+
+    <section id="balance-box" aria-labelledby="balance-title">
+      <h2 id="balance-title">Balance</h2>
+      <p id="balance">…</p>
+    </section>
+
+    <section id="orders" aria-labelledby="orders-title">
+      <h2 id="orders-title">My Orders</h2>
+      <!-- Filters the list already loaded; nothing is sent to the server -->
+      <form id="since-form">
+        <label for="since">Orders since</label>
+        <input type="date" id="since">
+        <input type="reset" value="Show all">
+      </form>
+      <p id="orders-message" class="note" role="status"></p>
+      <div class="table-wrap">
+        <table id="orders-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Placed</th>
+              <th scope="col">Status</th>
+              <th scope="col">Total</th>
+              <th scope="col" class="actions">Actions</th>
+            </tr>
+          </thead>
+          <!-- One <tbody> per Order (its row, then one row per Order Line), built by dashboard.js -->
+        </table>
+      </div>
+    </section>
+
+    <section id="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">My profile</h2>
+      <form id="profile-form" method="POST">
+        <label for="profile-name">Name</label>
+        <input type="text" id="profile-name" readonly>
+
+        <label for="profile-email">Email</label>
+        <input type="email" id="profile-email" readonly>
+        <p class="note">Your name, email and password can't be changed here. Your password is never shown.</p>
+
+        <label for="profile-phone">Phone</label>
+        <input type="tel" id="profile-phone" name="phone" maxlength="15" pattern="[0-9]{1,15}"
+               placeholder="Digits only, e.g. 0551234567" required>
+        <p id="profile-phone-error" class="error" role="alert" hidden></p>
+
+        <label for="profile-address">Delivery address</label>
+        <textarea id="profile-address" name="address" rows="3" cols="40" maxlength="200"
+                  placeholder="Street, building, city" required></textarea>
+        <p id="profile-address-error" class="error" role="alert" hidden></p>
+
+        <p id="profile-saved" class="note" role="status"></p>
+        <input type="submit" value="Save changes">
+      </form>
+    </section>
+
+    <section id="preferences" aria-labelledby="preferences-title">
+      <h2 id="preferences-title">Preferences</h2>
+      <p class="note">Kept in this browser only.</p>
+      <label for="accent-color">Accent color</label>
+      <input type="color" id="accent-color" value="#0a5bb8">
+      <button type="button" id="accent-default" class="secondary">Default color</button>
+    </section>
   </main>
 
   <footer id="site-footer">
