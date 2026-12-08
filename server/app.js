@@ -5,6 +5,7 @@ const https = require('node:https');
 const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
+const auth = require('./auth');
 const catalog = require('./routes/catalog');
 
 // Refuse to start without the database password rather than fail on the first request
@@ -31,6 +32,12 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
+// Sessions (only logged-in users get one), then the CSRF checks BEFORE any request body is read,
+// then JSON bodies up to 10 KB (every route's input is far smaller)
+app.use(auth.session);
+app.use('/api', auth.csrfCheck);
+app.use('/api', express.json({ limit: '10kb' }));
+
 app.use('/api', catalog);
 
 // The pages: only public/ is served. Dotfiles are ignored, so they get the 404 below.
@@ -43,6 +50,12 @@ app.use((req, res) => {
 
 // One generic error handler: the details go to the log, never to the browser (Security Ch. 4)
 app.use((err, req, res, next) => {
+  // Broken JSON or a body over 10 KB is the browser's fault: 400/413, not 500.
+  // Never log err.message here: for broken JSON it quotes the body, which may hold a password.
+  if (err.status >= 400 && err.status < 500) {
+    console.warn(`Rejected ${req.method} ${req.path}: ${err.type ?? 'bad request'}`);
+    return res.status(err.status).json({ error: 'Invalid request.' });
+  }
   console.error(`ERROR ${req.method} ${req.path}: ${err.message}`);
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
