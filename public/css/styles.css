@@ -21,6 +21,12 @@
   --border: #d0d5dc;
 }
 
+/* The hidden attribute always wins, even over a lane's display rule
+   (api.js and the page scripts hide menu items and buttons with it) */
+[hidden] {
+  display: none !important;
+}
+
 /* Universal selector: reset */
 * {
   box-sizing: border-box;

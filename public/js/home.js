@@ -11,6 +11,9 @@ const productGrid = document.getElementById("product-grid");
 const noResultsText = document.getElementById("noResultsText");
 const errorText = document.getElementById("errorText");
 
+// Add to Cart is shown only to a logged-in Customer (set from /api/me in api.js, further down)
+let isCustomer = false;
+
 
 // Asks the server for products and gives back json could be saved into list
 async function fetchProducts(url) {
@@ -141,8 +144,8 @@ function displayProducts(list) {
 
         const cartButton = makeElement("button", "add-to-cart", "Add to Cart");
         cartButton.type = "button";
-        // shortcut: hidden for everyone, show it to logged-in Customers once /api/me and the Cart exist
-        cartButton.hidden = true;
+        cartButton.dataset.productId = product.id;   // only the ID goes to the Cart, never the price
+        cartButton.hidden = !isCustomer;
         card.appendChild(cartButton);
 
         productGrid.appendChild(card);
@@ -233,6 +236,26 @@ productGrid.addEventListener("click", function (event) {
     toggle.setAttribute("aria-expanded", String(!isOpen));
 });
 
+// Add to Cart buttons (one listener for every card, like the Details buttons)
+productGrid.addEventListener("click", function (event) {
+    const button = event.target.closest(".add-to-cart");
+    if (button === null) {
+        return;
+    }
+
+    const quantity = addToCart(Number(button.dataset.productId));   // addToCart is in api.js
+    if (quantity === 0) {
+        button.textContent = "Max " + MAX_QUANTITY + " in Cart";
+    } else {
+        button.textContent = "Added (" + quantity + " in Cart)";
+    }
+
+    // Back to normal after 1.5 s (setTimeout gets a function, never a string)
+    setTimeout(function () {
+        button.textContent = "Add to Cart";
+    }, 1500);
+});
+
 // Moving the slider updates the "$500" text next to it
 maxPriceInput.addEventListener("input", function () {
     maxPriceValue.textContent = "$" + maxPriceInput.value;
@@ -250,3 +273,11 @@ for (const box of categoryBoxes) {
 
 loadProducts();
 loadSuggestions();
+
+// Once we know who is logged in, show Add to Cart to Customers (cards drawn later read isCustomer)
+me.then(function (user) {
+    isCustomer = user !== null && user.role === "Customer";
+    for (const button of productGrid.querySelectorAll(".add-to-cart")) {
+        button.hidden = !isCustomer;
+    }
+});
