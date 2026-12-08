@@ -213,7 +213,43 @@ async function cancelOrder(customerId, orderId) {
   });
 }
 
+// ── Admin ──────────────────────────────────────────────────────────────────
+
+// Every Order, newest first, with its Order Lines and the Customer's name and email (no phone or address)
+async function listAllOrders() {
+  const result = await pool.query({
+    name: 'list-all-orders',
+    text: `SELECT o.id, o.status, o.total, o.placed_at,
+                  u.first_name, u.last_name, u.email,
+                  json_agg(json_build_object(
+                    'name', p.name, 'quantity', l.quantity, 'purchase_price', l.purchase_price::text
+                  ) ORDER BY p.name) AS lines
+           FROM orders o
+           JOIN users u ON u.id = o.customer_id
+           JOIN order_lines l ON l.order_id = o.id
+           JOIN products p ON p.id = l.product_id
+           GROUP BY o.id, u.id
+           ORDER BY o.placed_at DESC, o.id DESC`,
+  });
+  return result.rows;
+}
+
+// Change one Product's price. "old" is the same row before the UPDATE, so the log can show old → new.
+// Returns { id, name, old_price, price }, or undefined if there is no Product with that ID.
+async function updatePrice(productId, price) {
+  const result = await pool.query({
+    name: 'update-price',
+    text: `UPDATE products p SET price = $2
+           FROM products old
+           WHERE p.id = $1 AND old.id = p.id
+           RETURNING p.id, p.name, old.price AS old_price, p.price`,
+    values: [productId, price],
+  });
+  return result.rows[0];
+}
+
 module.exports = {
   listProducts, findUserByEmail, createCustomer, getProfile, updateProfile,
   placeOrder, listOrders, cancelOrder,
+  listAllOrders, updatePrice,
 };

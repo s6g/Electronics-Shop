@@ -126,6 +126,14 @@ async function requireAdmin(req, res, next) {
   res.status(404).type('text').send('Not found');
 }
 
+// The Admin page (/admin): anyone who isn't the Admin gets the same 404, but keeps the session.
+// A Customer can reach this page just by following a link, so it isn't treated as tampering
+// (only /api/admin/* is: a browser never calls it by accident).
+function adminPageOnly(req, res, next) {
+  if (req.session.role === 'Admin') return next();
+  res.status(404).type('text').send('Not found');
+}
+
 // Clear tampering ends the session (design: "Reacting to attacks")
 async function endTampering(req, res) {
   console.warn(`ALERT ${req.session.role} ${req.session.userId} tried ${req.method} ${req.baseUrl}${req.path}; session ended`);
@@ -142,4 +150,5 @@ module.exports = {
   authLimiter,
   requireCustomer,
   requireAdmin,
+  adminPageOnly,
 };

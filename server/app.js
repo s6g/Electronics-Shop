@@ -9,6 +9,7 @@ const auth = require('./auth');
 const catalog = require('./routes/catalog');
 const accounts = require('./routes/accounts');
 const orders = require('./routes/orders');
+const admin = require('./routes/admin');
 
 // Refuse to start without the database password rather than fail on the first request
 if (!process.env.DB_APP_PASSWORD) {
@@ -42,10 +43,15 @@ app.use('/api', express.json({ limit: '10kb' }));
 
 // One role check per route prefix, before any route (Security Ch. 3). It covers every HTTP method, HEAD included.
 app.use('/api/customer', auth.requireCustomer);
+app.use('/api/admin', auth.requireAdmin);
 
 app.use('/api', catalog);
 app.use('/api', accounts);
 app.use('/api', orders);
+app.use('/api/admin', admin.api);
+
+// The Admin page (private/), only for the Admin; everyone else gets the 404 and keeps their session
+app.use('/admin', auth.adminPageOnly, admin.page);
 
 // The pages: only public/ is served. Dotfiles are ignored, so they get the 404 below.
 app.use(express.static(path.join(__dirname, '..', 'public'), { dotfiles: 'ignore' }));
