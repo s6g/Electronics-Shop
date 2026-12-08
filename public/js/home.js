@@ -8,6 +8,7 @@ const errorText = document.getElementById("errorText");
 const categoryBoxes = document.querySelectorAll('input[name="category"]');
 const maxPriceInput = document.getElementById("maxPrice");
 const sortSelect = document.getElementById("sortSelect");
+const brandList = document.getElementById("brandList");
 
 
 // Asks the server for products and gives back json could be saved into list
@@ -85,6 +86,11 @@ function displayProducts(list) {
 
 // Asks the server for the products and displays them on the page
 async function loadProducts() {
+
+    if (!searchForm.reportValidity()) {
+        return;
+    }
+
     errorText.textContent = "";
 
     const text = searchInput.value.trim();
@@ -104,6 +110,33 @@ async function loadProducts() {
     }
 }
 
+// Fills the search suggestions with every brand and product name
+async function loadSuggestions() {
+    try {
+        const list = await fetchProducts("/api/products?sort=price_asc");
+
+        const words = new Set();          // a Set ignores duplicates
+        for (const product of list) {
+            words.add(product.brand);     // e.g. "Samsung"
+            words.add(product.name);      // e.g. "Galaxy A15"
+        }
+
+        for (const word of words) {
+            const option = document.createElement("option");
+            option.value = word;          // <option value="Samsung">
+            brandList.appendChild(option);
+        }
+    } catch (error) {
+        // if it fails there are just no suggestions and search still works
+    }
+}
+
+
+
+
+
+
+
 
 // the code runs from here
 
@@ -112,4 +145,7 @@ searchForm.addEventListener("submit", function (event) {
     loadProducts();
 });
 
+
 loadProducts();
+
+loadSuggestions();

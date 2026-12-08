@@ -36,7 +36,10 @@
     <section id="searchSection">
         <form id="searchForm">
             <label for="searchInput">Search</label>
-            <input id="searchInput" type="search" placeholder="Search for products..." maxlength="50" list="brandList">
+            <input id="searchInput" type="search" placeholder="Search for products..." maxlength="50"
+       pattern="[A-Za-z0-9 .\-]*"
+       title="Letters, numbers, spaces, dots and hyphens only"
+       list="brandList">
             <datalist id="brandList"></datalist>
 
             <fieldset>
@@ -47,7 +50,7 @@
             </fieldset>
 
             <label for="maxPrice">Max Price</label>
-            <input id="maxPrice" type="number" min="0" max="99999.99" step="1">
+            <input id="maxPrice" type="number" min="0" max="99999.99" step="0.01">
 
             <label for="sortSelect">Sort By Price</label>
             <select id="sortSelect">
